@@ -16,7 +16,8 @@ Active work started: `2026-12-21`
 
 | Time | Role | Exact prompt used | Result reviewed | Developer decision | Next action |
 | --- | --- | --- | --- | --- | --- |
-| `<time>` | `requirements-analyst` | `<developer-authored prompt>` | `<artifact or short result>` | `<accept, clarify, or correct>` | `<manually selected role or action>` |
+| 2026-12-21 (1st attempt) | `requirements-analyst` | `/requirements-analyst` (no additional brief typed) | Produced `tasks/training-sessions/requirements.md` anyway, inferring context itself | Correction requested — no developer-authored prompt is required by the onboarding; re-ran with a real brief | Re-ran `requirements-analyst` with an authored prompt |
+| 2026-12-21 (2nd attempt) | `requirements-analyst` | "Read frontend-accelerator-onboarding/TASK.md and PASS_CRITERIA.md. Write clear, verifiable requirements and acceptance criteria for the training-sessions-workspace flow (load, filter, create) described there. Save the result to tasks/training-sessions/requirements.md, overwriting the current draft if needed. Do not write an implementation plan or any application code. Report your result and stop — do not start another role." | Agent confirmed existing `requirements.md` already satisfied the brief (12 acceptance criteria covering load/loading/error, filter, create validation, mock boundary, test, manual check; non-goals; facts; non-blocking open questions); left file unchanged | Accept | Move to `writing-plans` |
 
 Add one row for each role invocation or important correction. Preserve each prompt exactly, but do not copy full role responses into this file.
 
