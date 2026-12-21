@@ -1,33 +1,47 @@
-# React + TypeScript + Vite
+# Training Sessions Workspace
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small frontend workspace that lets a trainer view, filter, and create training sessions. Built as a practice exercise for the Frontend Accelerator's manual, role-by-role agent workflow.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Loads training sessions from a mocked HTTP boundary on open.
+- Filters the list by status (`All`, `Scheduled`, `Completed`, `Cancelled`).
+- Opens a create form to add a new session (title + future date/time), which appears in the list immediately, with no real backend.
 
-## React Compiler
+Shows a loading state while the request is pending, and a recoverable error state (with "Try again") if it fails.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+Vite + React 19 + TypeScript, Vitest + React Testing Library for tests, oxlint for linting. No backend — mock data lives behind a replaceable client module at `src/features/sessions/api/sessionsClient.ts`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Running it
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # start the dev server (http://localhost:5173)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-# trainig-session-workspace
+Other commands:
+
+```bash
+npm run build       # type-check and build for production
+npm run preview     # preview a production build
+npm run lint         # oxlint
+npm test            # run the test suite once (vitest run)
+npx vitest          # run tests in watch mode
+```
+
+## Project structure
+
+```
+src/features/sessions/
+  api/          mock HTTP boundary (listSessions, createSession)
+  model/        types and validation
+  hooks/        useSessionsWorkspace — state and data flow
+  components/   SessionsWorkspace, SessionsList, SessionsStatusFilter, CreateSessionForm
+  __tests__/    behavior-level tests
+```
+
+## Accelerator workflow
+
+This repo was built using the Frontend Accelerator's manual role workflow (`requirements-analyst → writing-plans → coder → code-reviewer → verify`). See `tasks/training-sessions/` for the requirements, plan, review, verification, and workflow log produced along the way, and `CLAUDE.md` for how the workflow itself works.
