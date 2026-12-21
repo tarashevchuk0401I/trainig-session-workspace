@@ -81,3 +81,15 @@ Existing project scripts only, run from the repository root:
 ## Risks And Rollback
 
 Low risk: all changes are additive new files under `src/features/sessions/` plus a scoped edit to `App.tsx`/`App.css`; nothing outside this feature is touched, there is no backend, and no dependency or config changes are made. If something regresses, reverting the commit(s) that introduce `src/features/sessions/` and the `App.tsx`/`App.css` edits fully restores current behavior — no feature flag or staged rollout is warranted for an onboarding exercise with no deployment target.
+
+## Revision (Post-Review)
+
+The initial implementation placed all 8 `src/features/sessions/*` files flat in one folder. Code review found this gave no separation between UI rendering, domain logic, external integration, and wiring. The files were reorganized, with no behavior, contract, or test change, into:
+
+- `api/sessionsClient.ts` — external integration (the mock HTTP boundary)
+- `model/types.ts`, `model/validation.ts` — domain behavior
+- `hooks/useSessionsWorkspace.ts` — application wiring / state ownership
+- `components/SessionsStatusFilter.tsx`, `SessionsList.tsx`, `CreateSessionForm.tsx`, `SessionsWorkspace.tsx` (+ co-located `.css`) — UI rendering
+- `__tests__/SessionsWorkspace.test.tsx` — unchanged at the feature root
+
+per `rulesets/common/architect/rules/frontend-boundaries.md` ("keep UI rendering, domain behavior, external integration, and application wiring separable"). `npm run lint` and `npm test` both still pass (3/3 tests) after the move.

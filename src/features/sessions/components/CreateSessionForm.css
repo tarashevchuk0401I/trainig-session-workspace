@@ -1,0 +1,43 @@
+.create-session-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+
+  label {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  input {
+    font: inherit;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+
+  button {
+    align-self: flex-start;
+    font: inherit;
+    color: var(--text-h);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}
+
+.create-session-form__message {
+  color: #e5484d;
+  font-size: 14px;
+  margin: 0;
+}

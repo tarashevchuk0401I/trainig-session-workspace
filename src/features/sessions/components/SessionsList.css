@@ -1,0 +1,43 @@
+.sessions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sessions-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sessions-list__title {
+  flex: 1 1 auto;
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.sessions-list__status-badge {
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.sessions-list__start-at {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sessions-list__status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+}

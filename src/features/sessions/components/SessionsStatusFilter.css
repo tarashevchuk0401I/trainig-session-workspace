@@ -1,0 +1,14 @@
+.sessions-status-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  select {
+    font: inherit;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+}
