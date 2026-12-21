@@ -80,6 +80,8 @@ describe('SessionsWorkspace', () => {
     render(<SessionsWorkspace />)
     await screen.findByText('Morning Standup Training')
 
+    await user.click(screen.getByRole('button', { name: /new session/i }))
+
     await user.type(screen.getByLabelText(/^title$/i), 'New Trainer Session')
     fireEvent.change(screen.getByLabelText(/start date and time/i), {
       target: { value: '2030-01-01T10:00' },
